@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments/layout :: head('Inscriptions et notes')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<main class="main-content">
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+    <div class="page-head">
+        <h1>Inscriptions et notes</h1>
+        <a class="btn btn-primary" th:href="@{/inscriptions/nouvelle}">Nouvelle inscription</a>
+    </div>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Étudiant</th>
+                <th>Cours</th>
+                <th>Date d'inscription</th>
+                <th>Note /20</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="i : ${inscriptions}">
+                <td th:text="|${i.etudiant.prenom} ${i.etudiant.nom}|"></td>
+                <td th:text="${i.cours.titre}"></td>
+                <td th:text="${i.dateInscription}"></td>
+                <td>
+                    <span th:if="${i.note != null}" th:text="${i.note}"></span>
+                    <span th:if="${i.note == null}" class="muted">—</span>
+                </td>
+                <td class="actions">
+                    <a class="btn btn-sm" th:href="@{/inscriptions/{id}/modifier(id=${i.id})}">Note / modifier</a>
+                    <form th:action="@{/inscriptions/{id}/supprimer(id=${i.id})}" method="post" class="inline-form"
+                          onsubmit="return confirm('Supprimer cette inscription ?');">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                        <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(inscriptions)}">
+                <td colspan="5" class="empty">Aucune inscription.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

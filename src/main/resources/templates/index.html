@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="fr">
+<head th:replace="~{fragments/layout :: head('Accueil — Gestion universitaire')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<main class="main-content">
+    <div th:if="${param.logout}" class="alert alert-success">Vous avez été déconnecté.</div>
+    <section class="hero">
+        <h1>Administration académique</h1>
+        <p class="lead">Gérez les étudiants, les enseignants, les cours, les inscriptions et les notes depuis une interface web sécurisée.</p>
+        <div class="card-grid">
+            <a class="card" th:href="@{/etudiants}">
+                <h2>Étudiants</h2>
+                <p>Consultation, ajout, modification et suppression des dossiers étudiants.</p>
+            </a>
+            <a class="card" th:href="@{/enseignants}">
+                <h2>Enseignants</h2>
+                <p>Gestion du personnel enseignant et des départements.</p>
+            </a>
+            <a class="card" th:href="@{/cours}">
+                <h2>Cours</h2>
+                <p>Catalogue des cours, crédits et rattachement aux enseignants.</p>
+            </a>
+            <a class="card" th:href="@{/inscriptions}">
+                <h2>Inscriptions &amp; notes</h2>
+                <p>Inscrire les étudiants aux cours et saisir les notes (/20).</p>
+            </a>
+        </div>
+    </section>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

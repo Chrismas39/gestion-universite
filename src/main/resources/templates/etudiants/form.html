@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments/layout :: head(${titreForm})}"></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<main class="main-content">
+    <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+    <h1 th:text="${titreForm}">Étudiant</h1>
+    <form th:action="@{/etudiants/enregistrer}" th:object="${etudiant}" method="post" class="stack-form narrow">
+        <input type="hidden" th:field="*{id}"/>
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+        <label>
+            <span>Numéro étudiant *</span>
+            <input type="text" th:field="*{numeroEtudiant}" required/>
+            <span class="field-error" th:if="${#fields.hasErrors('numeroEtudiant')}" th:errors="*{numeroEtudiant}"></span>
+        </label>
+        <label>
+            <span>Nom *</span>
+            <input type="text" th:field="*{nom}" required/>
+            <span class="field-error" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></span>
+        </label>
+        <label>
+            <span>Prénom *</span>
+            <input type="text" th:field="*{prenom}" required/>
+            <span class="field-error" th:if="${#fields.hasErrors('prenom')}" th:errors="*{prenom}"></span>
+        </label>
+        <label>
+            <span>E-mail *</span>
+            <input type="email" th:field="*{email}" required/>
+            <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+        </label>
+        <label>
+            <span>Date de naissance</span>
+            <input type="date" th:field="*{dateNaissance}"/>
+        </label>
+        <label>
+            <span>Filière</span>
+            <input type="text" th:field="*{filiere}"/>
+        </label>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a class="btn btn-ghost" th:href="@{/etudiants}">Annuler</a>
+        </div>
+    </form>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>
